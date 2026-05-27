@@ -1,0 +1,114 @@
+# =========================================================
+# MATLAB temporary and autosave files
+# =========================================================
+*.asv
+*.m~
+*.mlx~
+*.slx.autosave
+*.mdl.autosave
+
+# MATLAB generated folders
+slprj/
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+*_sharedutils/
+*.mex*
+*.mexa64
+*.mexw64
+*.mexmaci64
+
+# MATLAB cache and project files
+*.mlappinstall
+*.mltbx
+*.prj
+resources/project/
+.settings/
+
+# =========================================================
+# Raw datasets and large signal files
+# =========================================================
+data/
+raw_data/
+datasets/
+dataset/
+MFPT/
+CWRU/
+PU/
+KAIST/
+RealMachines/
+real_machine_data/
+
+*.mat
+*.tdms
+*.h5
+*.hdf5
+*.csv
+*.xlsx
+*.xls
+*.txt
+
+# =========================================================
+# Generated scalograms and image datasets
+# =========================================================
+scalograms/
+Scalograms/
+Scalograms*/
+generated_scalograms/
+images_dataset/
+imageDatastore/
+datastore/
+
+*.fig
+
+# Keep selected result images manually if needed
+# Do not ignore PNG/PDF globally unless you do not want results uploaded
+
+# =========================================================
+# Trained models and checkpoints
+# =========================================================
+models/
+trained_models/
+checkpoints/
+networks/
+
+*.mat
+*.onnx
+
+# =========================================================
+# Large/intermediate outputs
+# =========================================================
+outputs/
+intermediate/
+temp/
+tmp/
+cache/
+logs/
+
+# If you want to upload selected results, use results/ instead of outputs/
+# results/ is NOT ignored on purpose
+
+# =========================================================
+# Python/Jupyter files, only if used for auxiliary work
+# =========================================================
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# =========================================================
+# Operating system files
+# =========================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================================
+# Secrets or local configuration
+# =========================================================
+.env
+*.key
+*.pem
+config_local.*
+local_paths.*
