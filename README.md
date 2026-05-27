@@ -43,7 +43,7 @@ For each vibration segment, four complementary signal views are generated:
 
 Each view is converted into a CWT scalogram. The scalograms are resized to `224 × 224` and represented as RGB images. Depending on the experiment, different combinations of views are stacked along the channel dimension:
 
-```text
+text
 R + F
 R + F + E
 R + F + E + FE
