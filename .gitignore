@@ -1,4 +1,4 @@
-# =========================================================
+﻿# =========================================================
 # MATLAB temporary and autosave files
 # =========================================================
 *.asv
@@ -47,6 +47,10 @@ real_machine_data/
 *.xlsx
 *.xls
 *.txt
+
+# Versioned MFPT setup and recording inventory
+!/code/mfpt/
+!/code/mfpt/mfpt_v1_recordings.csv
 
 # =========================================================
 # Generated scalograms and image datasets

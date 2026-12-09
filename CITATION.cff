@@ -1,0 +1,28 @@
+cff-version: "1.2.0"
+message: "If you use this repository in research, please cite the article below."
+title: "Adaptive SE-CNN Bearing Fault Diagnosis"
+type: "software"
+authors:
+  - family-names: "Salguero"
+    given-names: "Nicolas"
+repository-code: "https://github.com/nicosama14/adaptive-se-cnn-bearing-fault-diagnosis"
+preferred-citation:
+  type: "article"
+  title: "Multiview Scalogram Fusion With Adaptive SE-CNNs for Bearing Fault Diagnosis"
+  authors:
+    - family-names: "Salguero"
+      given-names: "Nicolas"
+    - family-names: "Loayza"
+      given-names: "Jahdai"
+    - family-names: "Iqbal"
+      given-names: "Naveed"
+    - family-names: "Brahmi"
+      given-names: "Brahim"
+  journal: "IEEE Transactions on Industrial Informatics"
+  year: 2026
+  month: 8
+  volume: 22
+  issue: 8
+  start: 7278
+  end: 7289
+  doi: "10.1109/TII.2026.3684180"

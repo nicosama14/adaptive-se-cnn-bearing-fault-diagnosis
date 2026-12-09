@@ -1,0 +1,21 @@
+archive_member,condition,bytes,sha256
+MFPT Fault Data Sets/1 - Three Baseline Conditions/baseline_1.mat,Baseline,4477795,540e5f4fcc127d3ddb65c42465cdf7d29696e2906ff8fe52ef980470469d066a
+MFPT Fault Data Sets/1 - Three Baseline Conditions/baseline_2.mat,Baseline,4477483,4374ae7f04607474e55b00d19a2ed48bdaa46d699624ff34d4a46ba4c7ca478b
+MFPT Fault Data Sets/1 - Three Baseline Conditions/baseline_3.mat,Baseline,4476846,f03f63313760ef5f01b977db6b1fee12b3ba76a2f32562f3d4fcfc75e963b4a9
+MFPT Fault Data Sets/2 - Three Outer Race Fault Conditions/OuterRaceFault_1.mat,OuterRaceFault,4471135,c3907e7ecb5cb98f37d5f5faebfd8ed3467875d83a3c6505c6e4a365272cdc83
+MFPT Fault Data Sets/2 - Three Outer Race Fault Conditions/OuterRaceFault_2.mat,OuterRaceFault,4476088,40d11431b262d75062fa66574ef1e441897df359452324964ea62697e43a70bc
+MFPT Fault Data Sets/2 - Three Outer Race Fault Conditions/OuterRaceFault_3.mat,OuterRaceFault,4484411,16d3c33ae3135281705877ca4aa824cf10d7705104ec4a626385aef5ecdce194
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_1.mat,OuterRaceFault,1121390,5651c292924ff97b1384d7a81006d4a224a052c4b97a4524c5d5ffdf6a9ce1c9
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_2.mat,OuterRaceFault,1121626,348a4e2750d339f6f9101f5c74ea631486cc11098d9f282d30840dfb0e59f4cd
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_3.mat,OuterRaceFault,1119967,0fbc3b01ceb373cc656ce6fc7cc945df0a2f6afbae1f3a2efa9c598020cd0685
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_4.mat,OuterRaceFault,1120125,e814bbb6e5741e1254595819a70d7f62d1f9a795588e452eeb9bfc8e50d15e61
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_5.mat,OuterRaceFault,1120987,93531915d0d2c8d6a9933d2541f43b3eb48a20fe9fecbf5a872f68566f5a53ad
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_6.mat,OuterRaceFault,1121159,4126cff4a1c21d253741144e9e608f8bb3475e7343676c60fef2249179569fd9
+MFPT Fault Data Sets/3 - Seven More Outer Race Fault Conditions/OuterRaceFault_vload_7.mat,OuterRaceFault,1124373,82ab4d7df2785e430a817180a541e741bc0ab633d7e2434dc363620ea1b1a5ee
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_1.mat,InnerRaceFault,1124675,2fd8456317ba45bb054f622b8cb4a401f937d6e830564f85efd41bf81ba8d7aa
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_2.mat,InnerRaceFault,1124485,08251ffd88c956dcd9f52a04f66d02f6618107110a90ec46d7f114fba2a3277c
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_3.mat,InnerRaceFault,1124405,5f63f72f6ee173a3a9620db7acb37a9fadae107ffdfd77598ca90d67dd00d066
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_4.mat,InnerRaceFault,1123771,7c2e753cae90a52de4d430c5fa723ec8a57980cff3521890343b181c2fdfcf75
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_5.mat,InnerRaceFault,1124033,427053478152e9d259e8c4ae9ec18932ab538fd808a26611e98168fa989e7860
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_6.mat,InnerRaceFault,1124274,97136f3135115faf25d12719aa57fb22f2bd521e98447b804be0dbe21161168c
+MFPT Fault Data Sets/4 - Seven Inner Race Fault Conditions/InnerRaceFault_vload_7.mat,InnerRaceFault,1124276,e6545bb0414c58d159ef0188ac258c983cd3696fd44662d2dea9898513309651
