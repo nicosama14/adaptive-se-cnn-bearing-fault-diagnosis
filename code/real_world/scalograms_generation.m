@@ -14,6 +14,7 @@
 % - Optional resampling to match training FS (e.g., MFPT 48828 Hz)
 
 clear; clc; close all;
+addpath(fileparts(fileparts(mfilename('fullpath'))));
 
 %% ============================ PATHS ============================
 inputRoot  = "D:\KFUPM\Courses\Image Processing\Project\adaptive_fusion\Real-World\segments";
@@ -88,48 +89,17 @@ for k = 1:numel(files)
                 fsEff = targetFS;
             end
 
-            % --------- R: raw scalogram ---------
-            fLims = [freqFloorHz fsEff/2];
-            cR = abs(cwt(seg, fsEff, waveletName, 'FrequencyLimits', fLims));
-
-            % --------- Kurtogram-derived band ---------
-            try
-                [~,~,~,fc,~,bw] = kurtogram(seg, fsEff, levelKurt);
-                lowF  = max(freqFloorHz, fc - bw/2);
-                highF = min(fsEff/2 - 1, fc + bw/2);
-                if ~(isfinite(lowF) && isfinite(highF) && highF > lowF)
-                    lowF = max(freqFloorHz, 500); highF = min(fsEff/2 - 1, 8000);
-                end
-            catch
-                lowF = max(freqFloorHz, 500); highF = min(fsEff/2 - 1, 8000);
-            end
-
-            % --------- Bandpass filter (for F, FE) ---------
-            bpf = designfilt('bandpassfir','FilterOrder',filterOrder, ...
-                             'CutoffFrequency1', lowF, 'CutoffFrequency2', highF, ...
-                             'SampleRate', fsEff);
-            segF = filtfilt(bpf, seg);
-
-            % --------- Envelopes (raw and filtered) ---------
-            [~, ~, segE,  ~] = envspectrum(seg,  fsEff);
-            [~, ~, segFE, ~] = envspectrum(segF, fsEff, 'FilterOrder',filterOrder, ...
-                                                       'Band', [lowF, highF]);
-            if numel(segE)  ~= numel(seg),  segE  = adjust_len(segE,  numel(seg));  end
-            if numel(segFE) ~= numel(seg),  segFE = adjust_len(segFE, numel(seg));  end
-
-            % --------- F, E, FE scalograms ---------
-            cF  = abs(cwt(segF,  fsEff, waveletName, 'FrequencyLimits', fLims));
-            cE  = abs(cwt(segE,  fsEff, waveletName, 'FrequencyLimits', fLims));
-            cFE = abs(cwt(segFE, fsEff, waveletName, 'FrequencyLimits', fLims));
+            [views, filterBandHz] = secnn.computeScalogramViews( ...
+                seg, fsEff, waveletName, freqFloorHz, levelKurt, filterOrder);
 
             if previewMode
                 fig = figure('Name', sprintf('%s | ch%d | seg %d', recBase, ch, si), ...
                              'Units','pixels','Position',[100 100 1100 800],'Color','w');
                 tl = tiledlayout(fig,2,2,'TileSpacing','compact','Padding','compact');
-                nexttile; imagesc(cR);  axis off; set(gca,'YDir','normal'); colormap(colormapName); title('R');
-                nexttile; imagesc(cF);  axis off; set(gca,'YDir','normal'); colormap(colormapName); title(sprintf('F [%g %g] Hz',round(lowF),round(highF)));
-                nexttile; imagesc(cE);  axis off; set(gca,'YDir','normal'); colormap(colormapName); title('E');
-                nexttile; imagesc(cFE); axis off; set(gca,'YDir','normal'); colormap(colormapName); title('FE');
+                nexttile; imagesc(views.R);  axis off; set(gca,'YDir','normal'); colormap(colormapName); title('R');
+                nexttile; imagesc(views.F);  axis off; set(gca,'YDir','normal'); colormap(colormapName); title(sprintf('F [%g %g] Hz',round(filterBandHz(1)),round(filterBandHz(2))));
+                nexttile; imagesc(views.E);  axis off; set(gca,'YDir','normal'); colormap(colormapName); title('E');
+                nexttile; imagesc(views.FE); axis off; set(gca,'YDir','normal'); colormap(colormapName); title('FE');
                 drawnow; close(fig);
             end
 
@@ -137,10 +107,10 @@ for k = 1:numel(files)
             segTag = sprintf('seg%04d', si);
             base   = sprintf('%s_ch%d_%s', recBase, ch, segTag);
 
-            writeScalogramPNG(cR,  fullfile(outCh, sprintf('%s_R.png',  base)), imageSize, colormapName);
-            writeScalogramPNG(cF,  fullfile(outCh, sprintf('%s_F.png',  base)), imageSize, colormapName);
-            writeScalogramPNG(cE,  fullfile(outCh, sprintf('%s_E.png',  base)), imageSize, colormapName);
-            writeScalogramPNG(cFE, fullfile(outCh, sprintf('%s_FE.png', base)), imageSize, colormapName);
+            writeScalogramPNG(views.R,  fullfile(outCh, sprintf('%s_R.png',  base)), imageSize, colormapName);
+            writeScalogramPNG(views.F,  fullfile(outCh, sprintf('%s_F.png',  base)), imageSize, colormapName);
+            writeScalogramPNG(views.E,  fullfile(outCh, sprintf('%s_E.png',  base)), imageSize, colormapName);
+            writeScalogramPNG(views.FE, fullfile(outCh, sprintf('%s_FE.png', base)), imageSize, colormapName);
 
             if mod(pi, 10) == 0
                 fprintf('  %s ch%d: %d/%d saved\n', recBase, ch, pi, numel(pickIdx));
@@ -156,19 +126,6 @@ fprintf('\nAll scalograms saved under: %s\n', outputRoot);
 %% --------------------------- HELPERS ---------------------------
 function writeScalogramPNG(M, outPath, imageSize, cmapName)
     if ~exist(fileparts(outPath), 'dir'), mkdir(fileparts(outPath)); end
-    A = mat2gray(M);
-    A = flipud(A); % match imagesc + YDir normal
-    I = ind2rgb(gray2ind(A,256), feval(cmapName,256));
-    I = imresize(I, imageSize);
-    imwrite(I, outPath);
-end
-
-function v = adjust_len(v, N)
-    v = v(:);
-    if numel(v) >= N
-        v = v(1:N);
-    else
-        v = [v; repmat(v(end), N-numel(v), 1)];
-    end
+    imwrite(secnn.toRgbScalogram(M, imageSize, cmapName), outPath);
 end
 % ===================== end of file =====================
